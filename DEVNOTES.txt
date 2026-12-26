@@ -1,0 +1,132 @@
+SAIKORO - DEVNOTES
+==================
+Shared session memory for Todd + Claude. Claude keeps this file up to date.
+Todd: add your own notes at the bottom (TODD'S NOTES), commit, and Claude will
+read them at the start of the next chat.
+
+Started: Dec 25, 2026
+Current version: v2 (Dec 25, 2026)
+Play link (once GitHub Pages is on): https://todddominik-star.github.io/Saikoro/
+
+
+WHAT IT IS
+----------
+A Yahtzee-style dice game for two Android phones on the same Wi-Fi.
+Cozy wooden table, translucent cherry red dice, white pips.
+"Saikoro" is Japanese for dice. "Yahtzee" is a trademark, so never use it in the game.
+
+
+RULES (same numbers as the in-game Rules page)
+----------------------------------------------
+1. Setup
+  1.1  Two players, on two phones or sharing one.
+  1.2  The first game’s starter is random. After that, the loser of the last game starts.
+  1.3  A game is 13 turns each, filling one score line per turn.
+
+2. Rolling
+  2.1  Up to three rolls per turn. The first uses all five dice.
+  2.2  Tap dice to keep or release them between rolls.
+  2.3  To stop early and score, keep all five dice.
+  2.4  After the third roll, all dice are kept for you.
+
+3. Magic dice
+  3.1  Any die you roll may turn magic. The chance is in Settings.
+  3.2  A magic die is kept for you and stays magic all turn.
+  3.3  It starts on the number it rolled. It can’t be rolled again.
+  3.4  Pick its number from the row of dice. Tap a magic die to choose which one you’re setting.
+  3.5  Once all five dice are kept, tap “Keep magic values” to lock them.
+  3.6  Then choose a score line.
+  3.7  Magic dice count like any others, bonuses included.
+  3.8  The scorecard shows what each value would earn as you try it.
+
+4. Left column
+  4.1  Ones to Sixes: add up the dice showing that number.
+  4.2  Upper bonus: 35 points if those six lines reach 63.
+
+5. Right column
+  5.1  3 of a kind: total of all dice.
+  5.2  4 of a kind: total of all dice.
+  5.3  Full house: 25.
+  5.4  Small run, four in a row: 30.
+  5.5  Large run, five in a row: 40.
+  5.6  5 of a kind: 50.
+  5.7  Chance: total of all dice.
+
+6. Scoring
+  6.1  Each line is used once, and a confirmed score is final.
+  6.2  If nothing fits, take a zero on an open line.
+
+7. Extra 5 of a kind
+  7.1  After scoring 50 in 5.6, each extra one earns 100 more.
+  7.2  If 5.6 is filled, score it in the matching number line if that’s open.
+  7.3  If not, use any open right-column line at full value.
+  7.4  If the right column is full, take a zero on the left.
+
+8. Ending
+  8.1  Highest total wins. Ties count as ties.
+  8.2  If a phone drops off, the game pauses and picks up where it stopped.
+
+DECISIONS
+---------
+  - Magic dice: 1 in 20 per die rolled. Settings: 8, 12, 20, 30 or off.
+    A change made on either phone applies to the shared game.
+  - "Pick one" row sits under the dice, never over them. The die being set glows.
+    With two new magic dice, the left one is set first, then the other.
+  - Scoring takes two taps: the line, then the gold button. Avoids Twos/Threes slips.
+  - Chance is at the bottom of the right column. Bonus progress is bottom left.
+  - Each phone asks its player's name once and remembers it.
+  - The win record is kept on both phones.
+  - Each player picks one of 24 colors (first-time name screen, or Settings). It fills
+    their name, total and scores; text turns white or near-black, whichever reads best.
+    Two players can't share a color; if they match when linking, the guest gets another.
+  - Kept dice have their own strip. Rolling dice stay above it and never touch them.
+  - Outlines and magic glow appear only after the dice stop.
+  - "Share one phone" mode is the backup when phones can't link.
+
+
+HOW IT WORKS
+------------
+  index.html, style.css
+  js/rules.js   All rules and scoring. No screen code.
+  js/dice.js    Dice drawing (WebGL) and the tumble. The rules pick the numbers first,
+                then the tumble is worked out backwards to land on them.
+                Both phones get the same seed, so they show the same roll.
+  js/sound.js   Sounds, made in code. No sound files.
+  js/net.js     Phone link (PeerJS). Its free public server introduces the phones,
+                so internet is needed to connect. After that they talk directly.
+  js/game.js    Screens and game flow. The HOST phone owns the game; the guest sends
+                taps and shows the result.
+  lib/          PeerJS 1.5.5 and qrcode-generator 2.0.4 (both MIT license)
+  sw.js         Install/offline. New version = change it in sw.js AND game.js.
+  tests/        node tests/rules.test.js
+
+A host's 4-letter code stays the same from game to game.
+
+
+TESTED
+------
+  v1: rules over 3,000 simulated games. Full two-phone games between two simulated
+  phones, including the guest dropping out and the host restarting mid-game.
+  Used a local introduction server. NOT yet tested: real phones, real Wi-Fi,
+  the public PeerJS server.
+
+
+CHANGES
+-------
+  v2  From Todd's first one-phone play: 24 player colors, dice about 13% smaller,
+      separate kept strip, no more dice rolling off the table (it was happening on
+      58% of last-die rolls), magic glow waits for the dice to stop.
+  v1  First build.
+
+
+LATER
+-----
+  - "Keep all" button
+  - 3 or 4 players (show your card plus whoever's turn it is, totals on top)
+  - Campsite play with no internet (hotspot + QR pairing)
+  - Quick reactions (groan, cheer)
+
+
+TODD'S NOTES
+------------
+
