@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Saikoro",
+  "name": "Saikoro Game Table",
   "short_name": "Saikoro",
-  "description": "A cozy dice game for two phones.",
+  "description": "Cozy dice and card games for two phones.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,23 +1,26 @@
-SAIKORO - DEVNOTES
-==================
+SAIKORO GAME TABLE - DEVNOTES
+=============================
 Shared session memory for Todd + Claude. Claude keeps this file up to date.
 Todd: add your own notes at the bottom (TODD'S NOTES), commit, and Claude will
 read them at the start of the next chat.
 
 Started: Dec 25, 2026
-Current version: v2 (Dec 25, 2026)
-Play link (once GitHub Pages is on): https://todddominik-star.github.io/Saikoro/
+Current version: v3 (Jan 1, 2027)
+Play link: https://todddominik-star.github.io/Saikoro/
 
 
 WHAT IT IS
 ----------
-A Yahtzee-style dice game for two Android phones on the same Wi-Fi.
+A game table for two Android phones on the same Wi-Fi (Galaxy S20 and S10).
+Connect once, pick a game, change games any time. Games so far:
+  Saikoro   Yahtzee-style dice with magic dice
+  Whistlet  two-player trick-taking card game, a compact German Whist
 Cozy wooden table, translucent cherry red dice, white pips.
 "Saikoro" is Japanese for dice. "Yahtzee" is a trademark, so never use it in the game.
 
 
-RULES (same numbers as the in-game Rules page)
-----------------------------------------------
+SAIKORO RULES (same numbers as the in-game Rules page)
+------------------------------------------------------
 1. Setup
   1.1  Two players, on two phones or sharing one.
   1.2  The first game’s starter is random. After that, the loser of the last game starts.
@@ -34,7 +37,7 @@ RULES (same numbers as the in-game Rules page)
   3.2  A magic die is kept for you and stays magic all turn.
   3.3  It starts on the number it rolled. It can’t be rolled again.
   3.4  Pick its number from the row of dice. Tap a magic die to choose which one you’re setting.
-  3.5  Once all five dice are kept, tap “Keep magic values” to lock them.
+  3.5  Once all five dice are kept, tap the rainbow button to lock them.
   3.6  Then choose a score line.
   3.7  Magic dice count like any others, bonuses included.
   3.8  The scorecard shows what each value would earn as you try it.
@@ -66,6 +69,35 @@ RULES (same numbers as the in-game Rules page)
   8.1  Highest total wins. Ties count as ties.
   8.2  If a phone drops off, the game pauses and picks up where it stopped.
 
+
+WHISTLET RULES
+--------------
+1. Setup
+  1.1  Two players, a regular 52-card deck, aces high.
+  1.2  Each player gets seven cards, dealt one at a time.
+  1.3  The next card goes face up beside the stock. Its suit is trump.
+  1.4  The first dealer is random, then the deal alternates.
+
+2. Playing a trick
+  2.1  The nondealer leads first. After that, whoever won the last trick leads.
+  2.2  Follow suit if you can. If not, play a trump or throw off any card.
+  2.3  The higher trump wins. With no trump played, the higher card of the suit led wins.
+
+3. Drawing
+  3.1  After each trick, both players draw a card, winner first.
+  3.2  After trick 19, the winner takes the last stock card and the loser takes the face-up trump.
+  3.3  The last seven tricks are played with no drawing, making 26 in all.
+
+4. Scoring
+  4.1  Whoever took more tricks scores the difference. 15 to 11 scores 4.
+  4.2  At 13 each, nobody scores.
+  4.3  First to 21 points wins the game.
+
+5. Playing a card
+  5.1  Tap a card to lift it. Tap it again, or slide it up, to play it.
+  5.2  Cards you can’t play right now are dimmed.
+
+
 DECISIONS
 ---------
   - Magic dice: 1 in 20 per die rolled. Settings: 8, 12, 20, 30 or off.
@@ -81,6 +113,18 @@ DECISIONS
     Two players can't share a color; if they match when linking, the guest gets another.
   - Kept dice have their own strip. Rolling dice stay above it and never touch them.
   - Outlines and magic glow appear only after the dice stop.
+  - Magic button: dim rainbow (30%), a gold + sparkle with trailing dots lights it to full
+    as it passes. 1 second across, half-second rest, 1 second back, until tapped. Only on
+    the phone whose turn it is. Tapping a score line early sends an extra sparkle.
+  - Easier taps (long fingernails): the whole "Pick one" strip responds, slide to choose,
+    lift to set. Small slides still count as taps. A ripple shows where a touch landed.
+  - Flow: name and color (first time), connect, chooser, game. Either player can pick or
+    change games from the menu. Each game saves separately and has its own win record.
+  - Cards: our own deck, modeled on the readability of jumbo-index cards. Royal blue back.
+    Do not copy Bicycle artwork or names.
+  - Whistlet: 21 points, no trump count shown, original game only (no lose-tricks version).
+    Tap lifts a card; tap again or slide up plays it. Unplayable cards are dimmed.
+  - Whistlet on one phone hides the cards and asks to pass the phone each turn.
   - "Share one phone" mode is the backup when phones can't link.
 
 
@@ -88,6 +132,11 @@ HOW IT WORKS
 ------------
   index.html, style.css
   js/rules.js   All rules and scoring. No screen code.
+  js/whistlet.js     Whistlet rules. No screen code. view() hides the other hand, so the
+                     guest phone never receives cards it should not see.
+  js/wtable.js       Draws the card table and handles picking cards.
+  js/cards.js        The deck, drawn in code.
+  js/table-rules.js  Text of the in-game Rules pages.
   js/dice.js    Dice drawing (WebGL) and the tumble. The rules pick the numbers first,
                 then the tumble is worked out backwards to land on them.
                 Both phones get the same seed, so they show the same roll.
@@ -97,22 +146,24 @@ HOW IT WORKS
   js/game.js    Screens and game flow. The HOST phone owns the game; the guest sends
                 taps and shows the result.
   lib/          PeerJS 1.5.5 and qrcode-generator 2.0.4 (both MIT license)
-  sw.js         Install/offline. New version = change it in sw.js AND game.js.
-  tests/        node tests/rules.test.js
+  sw.js         Install/offline. New version = change it in sw.js, game.js AND the
+                ?v= numbers in index.html. If phone messages change, raise PROTO in game.js.
+  tests/        node tests/rules.test.js and node tests/whistlet.test.js
 
 A host's 4-letter code stays the same from game to game.
 
 
 TESTED
 ------
-  v1: rules over 3,000 simulated games. Full two-phone games between two simulated
-  phones, including the guest dropping out and the host restarting mid-game.
-  Used a local introduction server. NOT yet tested: real phones, real Wi-Fi,
-  the public PeerJS server.
+  Todd, v2 on real phones: linking worked on two different days, play was smooth.
+  v3: both rule sets over thousands of simulated games; full games of both between two
+  simulated phones with dropouts, restarts and switching games. v3 not yet on real phones.
 
 
 CHANGES
 -------
+  v3  Game chooser, Whistlet, rainbow magic button, easier taps. Found and fixed: a tap
+      slightly low on a "Pick one" die could hit the big button and lock the value.
   v2  From Todd's first one-phone play: 24 player colors, dice about 13% smaller,
       separate kept strip, no more dice rolling off the table (it was happening on
       58% of last-die rolls), magic glow waits for the dice to stop.
@@ -121,6 +172,10 @@ CHANGES
 
 LATER
 -----
+  - JOMRATI ("Just One More Roll And That's It", Todd's old DOS dice game like Greed),
+    once the source is off the floppies
+  - Cribbage (an option, not yet). Can't Stop: they prefer the physical game.
+  - Other favorites: Spite & Malice, Skip-Bo, Five Crowns; Sid Sackson games
   - "Keep all" button
   - 3 or 4 players (show your card plus whoever's turn it is, totals on top)
   - Campsite play with no internet (hotspot + QR pairing)

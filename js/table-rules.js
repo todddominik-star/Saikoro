@@ -1,0 +1,16 @@
+// The Rules pages. Same numbers as DEVNOTES.txt.
+window.RULEBOOK = {
+  saikoro: [['1. Setup', ['1.1|Two players, on two phones or sharing one.', '1.2|The first game’s starter is random. After that, the loser of the last game starts.', '1.3|A game is 13 turns each, filling one score line per turn.']],
+    ['2. Rolling', ['2.1|Up to three rolls per turn. The first uses all five dice.', '2.2|Tap dice to keep or release them between rolls.', '2.3|To stop early and score, keep all five dice.', '2.4|After the third roll, all dice are kept for you.']],
+    ['3. Magic dice', ['3.1|Any die you roll may turn magic. The chance is in Settings.', '3.2|A magic die is kept for you and stays magic all turn.', '3.3|It starts on the number it rolled. It can’t be rolled again.', '3.4|Pick its number from the row of dice. Tap a magic die to choose which one you’re setting.', '3.5|Once all five dice are kept, tap the rainbow button to lock them.', '3.6|Then choose a score line.', '3.7|Magic dice count like any others, bonuses included.', '3.8|The scorecard shows what each value would earn as you try it.']],
+    ['4. Left column', ['4.1|Ones to Sixes: add up the dice showing that number.', '4.2|Upper bonus: 35 points if those six lines reach 63.']],
+    ['5. Right column', ['5.1|3 of a kind: total of all dice.', '5.2|4 of a kind: total of all dice.', '5.3|Full house: 25.', '5.4|Small run, four in a row: 30.', '5.5|Large run, five in a row: 40.', '5.6|5 of a kind: 50.', '5.7|Chance: total of all dice.']],
+    ['6. Scoring', ['6.1|Each line is used once, and a confirmed score is final.', '6.2|If nothing fits, take a zero on an open line.']],
+    ['7. Extra 5 of a kind', ['7.1|After scoring 50 in 5.6, each extra one earns 100 more.', '7.2|If 5.6 is filled, score it in the matching number line if that’s open.', '7.3|If not, use any open right-column line at full value.', '7.4|If the right column is full, take a zero on the left.']],
+    ['8. Ending', ['8.1|Highest total wins. Ties count as ties.', '8.2|If a phone drops off, the game pauses and picks up where it stopped.']]],
+  whistlet: [['1. Setup', ['1.1|Two players, a regular 52-card deck, aces high.', '1.2|Each player gets seven cards, dealt one at a time.', '1.3|The next card goes face up beside the stock. Its suit is trump.', '1.4|The first dealer is random, then the deal alternates.']],
+    ['2. Playing a trick', ['2.1|The nondealer leads first. After that, whoever won the last trick leads.', '2.2|Follow suit if you can. If not, play a trump or throw off any card.', '2.3|The higher trump wins. With no trump played, the higher card of the suit led wins.']],
+    ['3. Drawing', ['3.1|After each trick, both players draw a card, winner first.', '3.2|After trick 19, the winner takes the last stock card and the loser takes the face-up trump.', '3.3|The last seven tricks are played with no drawing, making 26 in all.']],
+    ['4. Scoring', ['4.1|Whoever took more tricks scores the difference. 15 to 11 scores 4.', '4.2|At 13 each, nobody scores.', '4.3|First to 21 points wins the game.']],
+    ['5. Playing a card', ['5.1|Tap a card to lift it. Tap it again, or slide it up, to play it.', '5.2|Cards you can’t play right now are dimmed.']]]
+};
